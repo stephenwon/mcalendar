@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 826" width="360" height="826" role="img" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+<title>WF-02 캘린더 월뷰 (360px)</title>
+<desc>2026년 12월 월뷰. 격자에는 칩만, 아래 목록에 선택일 일정의 제목과 시간.</desc>
+<rect width="360" height="826" fill="#fff"/>
+<rect x="0.5" y="0.5" width="359" height="680" rx="0" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="12" y="31" font-size="16" fill="#222" text-anchor="start" font-weight="700">MCalendar</text>
+<rect x="148" y="11" width="48" height="30" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="172" y="30.32" font-size="12" fill="#222" text-anchor="middle" font-weight="400">필터</text>
+<rect x="202" y="11" width="62" height="30" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="233" y="30.32" font-size="12" fill="#222" text-anchor="middle" font-weight="400">+ 일정</text>
+<rect x="270" y="11" width="78" height="30" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="309" y="30.32" font-size="12" fill="#222" text-anchor="middle" font-weight="400">민지</text>
+<path d="M331 24L335 28L339 24" stroke="#222" stroke-width="1.5" fill="none"/>
+<text x="60" y="72" font-size="13" fill="#222" text-anchor="middle" font-weight="700">캘린더</text>
+<text x="180" y="72" font-size="13" fill="#666" text-anchor="middle" font-weight="400">목록</text>
+<text x="300" y="72" font-size="13" fill="#666" text-anchor="middle" font-weight="400">공유</text>
+<path d="M0 88L360 88" stroke="#ccc" stroke-width="1" fill="none"/>
+<path d="M0 87L120 87" stroke="#222" stroke-width="3" fill="none"/>
+<rect x="12" y="100" width="32" height="32" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<path d="M31 111L25 116L31 121" stroke="#222" stroke-width="1.5" fill="none"/>
+<text x="108" y="122" font-size="15" fill="#222" text-anchor="middle" font-weight="700">2026년 12월</text>
+<rect x="172" y="100" width="32" height="32" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<path d="M185 111L191 116L185 121" stroke="#222" stroke-width="1.5" fill="none"/>
+<rect x="296" y="100" width="52" height="32" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="322" y="120.32" font-size="12" fill="#222" text-anchor="middle" font-weight="400">오늘</text>
+<rect x="12" y="142" width="40" height="28" rx="4" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="32" y="160.32" font-size="12" fill="#fff" text-anchor="middle" font-weight="400">월</text>
+<rect x="52" y="142" width="40" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="72" y="160.32" font-size="12" fill="#222" text-anchor="middle" font-weight="400">주</text>
+<rect x="92" y="142" width="40" height="28" rx="4" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="112" y="160.32" font-size="12" fill="#222" text-anchor="middle" font-weight="400">일</text>
+<path d="M0 180L360 180" stroke="#ccc" stroke-width="1" fill="none"/>
+<text x="26.5714" y="197.5" font-size="11" fill="#666" text-anchor="middle" font-weight="700">일</text>
+<text x="77.7143" y="197.5" font-size="11" fill="#666" text-anchor="middle" font-weight="700">월</text>
+<text x="128.857" y="197.5" font-size="11" fill="#666" text-anchor="middle" font-weight="700">화</text>
+<text x="180" y="197.5" font-size="11" fill="#666" text-anchor="middle" font-weight="700">수</text>
+<text x="231.143" y="197.5" font-size="11" fill="#666" text-anchor="middle" font-weight="700">목</text>
+<text x="282.286" y="197.5" font-size="11" fill="#666" text-anchor="middle" font-weight="700">금</text>
+<text x="333.429" y="197.5" font-size="11" fill="#666" text-anchor="middle" font-weight="700">토</text>
+<rect x="1" y="206" width="51.1429" height="76" rx="0" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+<text x="8" y="224.5" font-size="11" fill="#aaa" text-anchor="start" font-weight="400">11/29</text>
+<rect x="52.1429" y="206" width="51.1429" height="76" rx="0" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+<text x="59.1429" y="224.5" font-size="11" fill="#aaa" text-anchor="start" font-weight="400">11/30</text>
+<rect x="103.286" y="206" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="110.286" y="224.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">1</text>
+<rect x="154.429" y="206" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="161.429" y="224.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">2</text>
+<rect x="157.429" y="235" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="160.429" y="238" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="167.429" y="248.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<path d="M185.929 242.5A4.3 4.3 0 1 0 186.629 246M187.029 240V243H183.829" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="190.429" y="248.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">주</text>
+<rect x="205.571" y="206" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="212.571" y="224.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">3</text>
+<rect x="256.714" y="206" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="263.714" y="224.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">4</text>
+<rect x="307.857" y="206" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="314.857" y="224.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">5</text>
+<rect x="1" y="282" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="8" y="300.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">6</text>
+<rect x="52.1429" y="282" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="59.1429" y="300.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">7</text>
+<rect x="103.286" y="282" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="110.286" y="300.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">8</text>
+<rect x="154.429" y="282" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="161.429" y="300.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">9</text>
+<rect x="157.429" y="311" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="160.429" y="314" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="167.429" y="324.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<path d="M185.929 318.5A4.3 4.3 0 1 0 186.629 322M187.029 316V319H183.829" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="190.429" y="324.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">주</text>
+<rect x="205.571" y="282" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="212.571" y="300.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">10</text>
+<rect x="256.714" y="282" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="263.714" y="300.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">11</text>
+<rect x="307.857" y="282" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="314.857" y="300.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">12</text>
+<rect x="1" y="358" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="8" y="376.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">13</text>
+<rect x="52.1429" y="358" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="59.1429" y="376.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">14</text>
+<rect x="103.286" y="358" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="110.286" y="376.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">15</text>
+<rect x="106.286" y="387" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="109.286" y="390" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="116.286" y="400.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">업</text>
+<text x="127.286" y="400.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">보</text>
+<rect x="154.429" y="358" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<circle cx="169.429" cy="372" r="10.5" fill="#222"/>
+<text x="169.429" y="376.5" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">16</text>
+<rect x="157.429" y="387" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="160.429" y="390" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="167.429" y="400.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">업</text>
+<text x="178.429" y="400.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">팀</text>
+<rect x="157.429" y="411" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="160.429" y="414" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="167.429" y="424.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<path d="M185.929 418.5A4.3 4.3 0 1 0 186.629 422M187.029 416V419H183.829" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="190.429" y="424.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">주</text>
+<rect x="205.571" y="358" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="212.571" y="376.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">17</text>
+<rect x="208.571" y="387" width="45.1429" height="20" rx="3" fill="#777" stroke="#777" stroke-width="1"/>
+<text x="213.571" y="400.96" font-size="11" fill="#fff" text-anchor="start" font-weight="400">고</text>
+<rect x="256.714" y="358" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="263.714" y="376.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">18</text>
+<rect x="259.714" y="387" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="262.714" y="390" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="269.714" y="400.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<text x="280.714" y="400.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">치</text>
+<rect x="307.857" y="358" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="314.857" y="376.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">19</text>
+<rect x="1" y="434" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="8" y="452.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">20</text>
+<rect x="52.1429" y="434" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="59.1429" y="452.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">21</text>
+<rect x="55.1429" y="463" width="45.1429" height="20" rx="3" fill="#777" stroke="#777" stroke-width="1"/>
+<path d="M59.1429 471L67.1429 471" stroke="#fff" stroke-width="1.4" fill="none"/>
+<path d="M59.1429 475L67.1429 475" stroke="#fff" stroke-width="1.4" fill="none"/>
+<text x="72.1429" y="476.96" font-size="11" fill="#fff" text-anchor="start" font-weight="400">출</text>
+<rect x="103.286" y="434" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="110.286" y="452.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">22</text>
+<rect x="106.286" y="463" width="45.1429" height="20" rx="3" fill="#777" stroke="#777" stroke-width="1"/>
+<path d="M110.286 471L118.286 471" stroke="#fff" stroke-width="1.4" fill="none"/>
+<path d="M110.286 475L118.286 475" stroke="#fff" stroke-width="1.4" fill="none"/>
+<text x="123.286" y="476.96" font-size="11" fill="#fff" text-anchor="start" font-weight="400">출</text>
+<rect x="154.429" y="434" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="161.429" y="452.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">23</text>
+<rect x="157.429" y="463" width="45.1429" height="20" rx="3" fill="#777" stroke="#777" stroke-width="1"/>
+<path d="M161.429 471L169.429 471" stroke="#fff" stroke-width="1.4" fill="none"/>
+<path d="M161.429 475L169.429 475" stroke="#fff" stroke-width="1.4" fill="none"/>
+<text x="174.429" y="476.96" font-size="11" fill="#fff" text-anchor="start" font-weight="400">출</text>
+<rect x="157.429" y="487" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="160.429" y="490" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="167.429" y="500.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<path d="M185.929 494.5A4.3 4.3 0 1 0 186.629 498M187.029 492V495H183.829" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="190.429" y="500.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">주</text>
+<rect x="205.571" y="434" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="212.571" y="452.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">24</text>
+<rect x="256.714" y="434" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="263.714" y="452.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">25</text>
+<rect x="307.857" y="434" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="314.857" y="452.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">26</text>
+<rect x="1" y="510" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="8" y="528.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">27</text>
+<rect x="52.1429" y="510" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="59.1429" y="528.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">28</text>
+<rect x="103.286" y="510" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="110.286" y="528.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">29</text>
+<rect x="154.429" y="510" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="161.429" y="528.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">30</text>
+<rect x="157.429" y="539" width="45.1429" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="160.429" y="542" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="167.429" y="552.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<path d="M185.929 546.5A4.3 4.3 0 1 0 186.629 550M187.029 544V547H183.829" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="190.429" y="552.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">주</text>
+<rect x="205.571" y="510" width="51.1429" height="76" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="212.571" y="528.5" font-size="11" fill="#222" text-anchor="start" font-weight="400">31</text>
+<rect x="256.714" y="510" width="51.1429" height="76" rx="0" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+<text x="263.714" y="528.5" font-size="11" fill="#aaa" text-anchor="start" font-weight="400">1/1</text>
+<rect x="307.857" y="510" width="51.1429" height="76" rx="0" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+<text x="314.857" y="528.5" font-size="11" fill="#aaa" text-anchor="start" font-weight="400">1/2</text>
+<rect x="154.429" y="358" width="51.1429" height="76" rx="0" fill="none" stroke="#222" stroke-width="2"/>
+<text x="12" y="610" font-size="13" fill="#222" text-anchor="start" font-weight="700">12/16(수) 일정 2건</text>
+<rect x="12" y="621" width="336" height="24" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="15" y="624" width="18" height="18" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="24" y="636.96" font-size="10" fill="#222" text-anchor="middle" font-weight="700">업</text>
+<text x="37" y="637.32" font-size="12" fill="#222" text-anchor="start" font-weight="400">팀 회의</text>
+<text x="340" y="637" font-size="12" fill="#222" text-anchor="end" font-weight="400">09:30~11:00</text>
+<rect x="12" y="649" width="336" height="24" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="15" y="652" width="18" height="18" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="24" y="664.96" font-size="10" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<path d="M44.5 658.5A4.3 4.3 0 1 0 45.2 662M45.6 656V659H42.4" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="49" y="665.32" font-size="12" fill="#222" text-anchor="start" font-weight="400">주간 운동</text>
+<text x="340" y="665" font-size="12" fill="#222" text-anchor="end" font-weight="400">19:00~20:00</text>
+<rect x="12" y="694" width="62" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="15" y="697" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="22" y="707.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">업</text>
+<text x="33" y="707.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">제목</text>
+<text x="81" y="708.5" font-size="12" fill="#666" text-anchor="start" font-weight="400">내 일정 (카테고리 첫 글자)</text>
+<rect x="12" y="720" width="62" height="20" rx="3" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="15" y="723" width="14" height="14" rx="2" fill="#ddd" stroke="none" stroke-width="1"/>
+<text x="22" y="733.63" font-size="9" fill="#222" text-anchor="middle" font-weight="700">기</text>
+<path d="M40.5 727.5A4.3 4.3 0 1 0 41.2 731M41.6 725V728H38.4" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="45" y="733.96" font-size="11" fill="#222" text-anchor="start" font-weight="400">제목</text>
+<text x="81" y="734.5" font-size="12" fill="#666" text-anchor="start" font-weight="400">반복 일정</text>
+<rect x="12" y="746" width="62" height="20" rx="3" fill="#777" stroke="#777" stroke-width="1"/>
+<text x="17" y="759.96" font-size="11" fill="#fff" text-anchor="start" font-weight="400">제목</text>
+<text x="81" y="760.5" font-size="12" fill="#666" text-anchor="start" font-weight="400">공유받은 일정</text>
+<rect x="12" y="772" width="62" height="20" rx="3" fill="#777" stroke="#777" stroke-width="1"/>
+<path d="M16 780L24 780" stroke="#fff" stroke-width="1.4" fill="none"/>
+<path d="M16 784L24 784" stroke="#fff" stroke-width="1.4" fill="none"/>
+<text x="29" y="785.96" font-size="11" fill="#fff" text-anchor="start" font-weight="400">제목</text>
+<text x="81" y="786.5" font-size="12" fill="#666" text-anchor="start" font-weight="400">여러 날 일정</text>
+<text x="12" y="812" font-size="12" fill="#666" text-anchor="start" font-weight="400">검은 원 = 오늘, 굵은 테두리 = 선택일</text>
+</svg>
