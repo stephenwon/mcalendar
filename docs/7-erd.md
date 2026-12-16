@@ -1,20 +1,21 @@
 # MCalendar ERD
 
-**현재 버전:** 0.3 (2026-12-16)
+**현재 버전:** 0.4 (2026-12-16)
 
-**기준 문서:** 도메인 정의서 v1.3 (`1-domain-definition.md`), PRD v0.7 (`2-prd.md`), 와이어프레임 v0.6 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.4 (`5-project-principle.md`), 기술 아키텍처 다이어그램 v0.3 (`6-arch-diagram.md`)
+**기준 문서:** 도메인 정의서 v1.4 (`1-domain-definition.md`), PRD v0.7 (`2-prd.md`), 와이어프레임 v0.6 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.4 (`5-project-principle.md`), 기술 아키텍처 다이어그램 v0.3 (`6-arch-diagram.md`)
 
 **변경 이력**
 
 | 버전 | 날짜 | 변경 내용 |
 |---|---|---|
+| 0.4 | 2026-12-16 | `users.email`의 CHECK에 길이 조건 추가(A-20), DDL 파일을 `backend/db/001_init.sql`로 이동 |
 | 0.3 | 2026-12-16 | `users.email`의 CHECK에 형식 조건 추가(A-20), 기준 문서 버전 갱신 |
 | 0.2 | 2026-12-16 | 원칙 v0.3에 맞춰 4장의 확인하는 곳을 구체화. 테이블과 제약은 바뀌지 않음. DDL 파일(`7-schema.sql`) 연결 |
 | 0.1 | 2026-12-16 | 초안 작성 |
 
 > - PostgreSQL 17의 테이블, 제약, 인덱스를 정한다. 규칙 본문은 ID로 참조하며, 기준 문서와 다르면 기준 문서를 따른다. "원칙 2.5"는 `5-project-principle.md`의 2.5를 가리킨다.
 > - `(가정 E-nn)`은 기준 문서에 없어 이 문서에서 임시로 고른 것이다. 6장에 모았고, 바뀌기 전까지 기본안을 따른다. 삭제한 ID는 다시 쓰지 않는다.
-> - 전체 DDL은 `7-schema.sql`에 있다. 개발을 시작할 때 `backend/db/001_init.sql`로 옮기며(원칙 6.1), 그 뒤의 변경은 원칙 5.18을 따른다. 여기에는 글로 쓰면 모호한 조건식만 적는다.
+> - 전체 DDL은 `backend/db/001_init.sql`에 있으며(원칙 6.1), 변경은 원칙 5.18을 따른다. 여기에는 글로 쓰면 모호한 조건식만 적는다.
 
 ## 1. ERD
 
@@ -119,7 +120,7 @@ CHECK는 서버 검증이 빠졌을 때의 마지막 방어선이다. 사용자�
 
 | 테이블 | 조건 | 근거 |
 |---|---|---|
-| `users` | `email ~ '^[^[:space:]@]+@[^[:space:]@]+$' AND email = lower(email)` | A-20 |
+| `users` | `email ~ '^[^[:space:]@]+@[^[:space:]@]+$' AND email = lower(email) AND char_length(email) <= 254` | A-20 |
 | `users`, `categories` | `name = btrim(name) AND char_length(name) BETWEEN 1 AND 20` | A-20, W-04 |
 | `schedules` | `btrim(title) <> '' AND char_length(title) <= 100` | A-02, W-04 |
 | `schedules` | 시간, 종료, 반복 기준일, 반복 종료일, 길이 (아래 조건식) | BR-04, BR-07, A-03, A-09, A-10, A-19 |
