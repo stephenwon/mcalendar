@@ -1,13 +1,14 @@
 # MCalendar ERD
 
-**현재 버전:** 0.2 (2026-12-16)
+**현재 버전:** 0.3 (2026-12-16)
 
-**기준 문서:** 도메인 정의서 v1.2 (`1-domain-definition.md`), PRD v0.6 (`2-prd.md`), 와이어프레임 v0.5 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.3 (`5-project-principle.md`), 기술 아키텍처 다이어그램 v0.2 (`6-arch-diagram.md`)
+**기준 문서:** 도메인 정의서 v1.3 (`1-domain-definition.md`), PRD v0.7 (`2-prd.md`), 와이어프레임 v0.6 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.4 (`5-project-principle.md`), 기술 아키텍처 다이어그램 v0.3 (`6-arch-diagram.md`)
 
 **변경 이력**
 
 | 버전 | 날짜 | 변경 내용 |
 |---|---|---|
+| 0.3 | 2026-12-16 | `users.email`의 CHECK에 형식 조건 추가(A-20), 기준 문서 버전 갱신 |
 | 0.2 | 2026-12-16 | 원칙 v0.3에 맞춰 4장의 확인하는 곳을 구체화. 테이블과 제약은 바뀌지 않음. DDL 파일(`7-schema.sql`) 연결 |
 | 0.1 | 2026-12-16 | 초안 작성 |
 
@@ -118,7 +119,7 @@ CHECK는 서버 검증이 빠졌을 때의 마지막 방어선이다. 사용자�
 
 | 테이블 | 조건 | 근거 |
 |---|---|---|
-| `users` | `email <> '' AND email = lower(btrim(email))` | A-20 |
+| `users` | `email ~ '^[^[:space:]@]+@[^[:space:]@]+$' AND email = lower(email)` | A-20 |
 | `users`, `categories` | `name = btrim(name) AND char_length(name) BETWEEN 1 AND 20` | A-20, W-04 |
 | `schedules` | `btrim(title) <> '' AND char_length(title) <= 100` | A-02, W-04 |
 | `schedules` | 시간, 종료, 반복 기준일, 반복 종료일, 길이 (아래 조건식) | BR-04, BR-07, A-03, A-09, A-10, A-19 |

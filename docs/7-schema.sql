@@ -1,5 +1,5 @@
 -- MCalendar 데이터베이스 스키마 (PostgreSQL 17)
--- 기준 문서: 7-erd.md v0.2. 제약의 근거 ID(BR, A, W)는 도메인 정의서와 와이어프레임을 가리킨다.
+-- 기준 문서: 7-erd.md v0.3. 제약의 근거 ID(BR, A, W)는 도메인 정의서와 와이어프레임을 가리킨다.
 --
 -- 실행 방법 (빈 데이터베이스에 한 번만 실행한다)
 --   createdb --encoding=UTF8 --template=template0 mcalendar
@@ -14,8 +14,8 @@ CREATE TABLE users (
     password_hash text NOT NULL,
     name          text NOT NULL,
     CONSTRAINT users_email_key UNIQUE (email),
-    -- 소문자로, 앞뒤 공백 없이 저장한다 (A-20)
-    CONSTRAINT users_email_check CHECK (email <> '' AND email = lower(btrim(email))),
+    -- 소문자로 저장한다. @가 하나이고 앞뒤에 글자가 있으며 공백이 없다 (A-20)
+    CONSTRAINT users_email_check CHECK (email ~ '^[^[:space:]@]+@[^[:space:]@]+$' AND email = lower(email)),
     CONSTRAINT users_name_check CHECK (name = btrim(name) AND char_length(name) BETWEEN 1 AND 20)
 );
 

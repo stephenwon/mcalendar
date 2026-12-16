@@ -17,3 +17,4 @@
 | [docs/7-erd.md](docs/7-erd.md) | 테이블, 컬럼, 제약, 인덱스(ERD), 서버가 확인해야 하는 규칙 | DB 스키마나 SQL을 작성할 때 |
 | [docs/7-schema.sql](docs/7-schema.sql) | ERD를 옮긴 DDL 전체 (PostgreSQL 17) | 데이터베이스를 만들 때 |
 | [docs/8-plan.md](docs/8-plan.md) | Task별 수행 작업, 완료 조건, 선행 Task (DB, BE, FE) | 다음에 할 일을 고르거나 Task를 끝낼 때 |
+| [backend/swagger.yaml](backend/swagger.yaml) | API 명세: 주소, 요청과 응답, 에러 코드 (OpenAPI 3.0.3). `docs/`와 다르면 `docs/`를 따른다 | API를 구현하거나 호출할 때 |
