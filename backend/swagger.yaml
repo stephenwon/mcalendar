@@ -1,17 +1,20 @@
 # MCalendar API 명세
 #
-# 현재 버전: 0.2.0 (2026-12-16)
+# 현재 버전: 0.3.1 (2026-12-17)
 # 버전을 올릴 때 아래 info.version도 함께 고친다.
 #
 # 변경 이력 (최신 순)
 # 버전   | 날짜       | 변경 내용
+# 0.3.1  | 2026-12-17 | 구현한 동작의 설명 보완: 없는 주소, 해석할 수 없는 본문, 응답의 순서, 볼 수 없는 카테고리 필터, 로그인할 때의 토큰 정리
+# 0.3.0  | 2026-12-17 | 상태 확인 `/health` 추가 (데이터베이스 지연시간 포함)
+# 0.2.1  | 2026-12-17 | 날짜의 허용 범위 추가
 # 0.2.0  | 2026-12-16 | 가입 이메일의 형식 규칙 추가 (A-20)
 # 0.1.0  | 2026-12-16 | 초안 작성
 
 openapi: 3.0.3
 info:
   title: MCalendar API
-  version: 0.2.0
+  version: 0.3.1
   description: |
     개인 일정 관리와 요청 기반 공유를 위한 API.
 
@@ -21,6 +24,8 @@ info:
     - 요청과 응답은 JSON이다. 날짜는 `YYYY-MM-DD`, 시간은 `HH:mm`이고 모두 한국 시간이며 시간대 표시를 붙이지 않는다(원칙 3.3).
     - 시작시간과 종료시간이 모두 `null`이면 종일 일정이다(A-03).
     - 권한이 없는 대상은 없는 대상과 같은 404이다(원칙 2.4). 양의 정수가 아닌 경로의 ID와 회차 번호도 404이다.
+    - 없는 주소는 404 `NOT_FOUND`이다. `/api` 아래는 로그인 확인이 먼저이므로 토큰이 없으면 401이다(원칙 3.5, 5.9).
+    - 깨진 JSON이나 너무 큰 본문은 `fields` 없는 400 `VALIDATION_FAILED`이다(원칙 3.5).
     - 글자 수는 유니코드 코드 포인트로 센다(원칙 5.14).
     - CORS는 `CORS_ORIGIN` 하나만 허용한다. 로그인, 재발급, 로그아웃은 `credentials: 'include'`로 호출한다(원칙 5.3, 5.8).
     - 예시는 시나리오 1.2의 데이터와 기준 시각 2026-12-16 10:00을 쓴다. 예시의 ID는 임의로 붙였다.
@@ -28,6 +33,8 @@ servers:
   - url: http://localhost:3000
     description: 개발 서버
 tags:
+  - name: health
+    description: 서버와 의존 대상의 상태 확인
   - name: auth
     description: 가입, 로그인, 토큰 (FR-01, 02)
   - name: categories
@@ -42,6 +49,29 @@ security:
   - bearerAuth: []
 
 paths:
+  /health:
+    get:
+      tags: [health]
+      operationId: getHealth
+      summary: 상태 확인
+      description: |
+        서버가 이용하는 대상을 실제로 호출해 확인한다. 현재 대상은 데이터베이스뿐이고 외부 API는 쓰지 않는다.
+        로그인 없이 호출한다. 데이터베이스가 3초 안에 응답하지 않으면 실패로 본다(원칙 3.5).
+      security: []
+      responses:
+        '200':
+          description: 모두 정상
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
+              example: { status: ok, checks: { database: { status: ok, latencyMs: 0.85 } } }
+        '503':
+          description: 하나 이상 실패. 원인은 응답에 넣지 않고 서버 로그에 오류 코드로 남긴다.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
+              example: { status: error, checks: { database: { status: error, latencyMs: null } } }
+
   /api/auth/signup:
     post:
       tags: [auth]
@@ -89,7 +119,7 @@ paths:
       tags: [auth]
       operationId: login
       summary: 로그인
-      description: 액세스 토큰은 본문으로, 리프레시 토큰은 쿠키로 준다(원칙 5.4).
+      description: 액세스 토큰은 본문으로, 리프레시 토큰은 쿠키로 준다(원칙 5.4). 이때 그 사용자의 만료된 리프레시 토큰을 지운다(T-03).
       security: []
       requestBody:
         required: true
@@ -184,7 +214,7 @@ paths:
       tags: [categories]
       operationId: listCategories
       summary: 내 카테고리와 공유받는 카테고리 조회
-      description: 필터 선택지(W-13), 일정 저장 화면의 공유 중 표시(D-06), 승인 화면의 카테고리 선택(WF-10)에 쓴다. '공유 중'인 공유만 반영한다.
+      description: 필터 선택지(W-13), 일정 저장 화면의 공유 중 표시(D-06), 승인 화면의 카테고리 선택(WF-10)에 쓴다. '공유 중'인 공유만 반영한다. 내 카테고리는 `id` 순, 공유받는 카테고리는 소유자의 `id`, 카테고리의 `id` 순이다.
       responses:
         '200':
           description: 카테고리
@@ -276,7 +306,7 @@ paths:
           schema: { $ref: '#/components/schemas/Date' }
         - name: order
           in: query
-          description: 대표 회차의 시작일시 정렬 방향 (BR-18)
+          description: 대표 회차의 시작일시 정렬 방향 (BR-18). 시작일시가 같으면 `id` 순이고, `desc`는 `asc`의 결과를 그대로 뒤집은 순서이다.
           schema: { type: string, enum: [asc, desc], default: asc }
       responses:
         '200':
@@ -407,7 +437,7 @@ paths:
       summary: 캘린더 조회
       description: |
         기간과 겹치는 회차가 있는 일정을 그 회차 전부와 함께 돌려준다(BR-08, 22). 월뷰, 주뷰, 일뷰가 함께 쓴다.
-        사용자와 카테고리 필터는 목록과 같다(FR-08).
+        사용자와 카테고리 필터는 목록과 같다(FR-08). 일정은 `id` 순, 회차는 번호 순이다.
       parameters:
         - $ref: '#/components/parameters/UserIdFilter'
         - $ref: '#/components/parameters/CategoryIdFilter'
@@ -655,7 +685,7 @@ paths:
                   summary: 월간 결산. 첫 회차와 반복 종료일도 옮겨진다.
                   value: { id: 8, title: 월간 결산, category: { id: 4, name: 업무 }, isOwner: true, ownerName: null, startDate: '2026-10-20', startTime: '14:00', endDate: '2026-10-20', endTime: '15:00', recurrence: monthly, recurrenceEndDate: '2027-03-20' }
         '400':
-          description: 입력 오류. 종일과 시간 일정을 서로 바꾸는 이동도 거부한다(P-09).
+          description: 입력 오류. 종일과 시간 일정을 서로 바꾸는 이동(P-09)과 일정이 날짜 범위를 벗어나는 이동도 거부한다.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
@@ -977,7 +1007,7 @@ components:
     CategoryIdFilter:
       name: categoryId
       in: query
-      description: 카테고리. 여러 개면 `categoryId=3&categoryId=4`처럼 반복한다. `userId`와 함께 쓰면 그 카테고리의 소유자에게만 적용한다(BR-22).
+      description: 카테고리. 여러 개면 `categoryId=3&categoryId=4`처럼 반복한다. `userId`와 함께 쓰면 그 카테고리의 소유자에게만 적용한다(BR-22). 이때 볼 수 없는 카테고리의 ID는 무시한다. 예를 들어 `userId=2`와 사용자 2가 나에게 공유하지 않은 카테고리를 함께 보내면 사용자 2에게서 공유받은 일정을 모두 돌려준다(원칙 2.4).
       style: form
       explode: true
       schema:
@@ -1056,6 +1086,25 @@ components:
             error: { code: INTERNAL_ERROR, message: 서버 오류가 발생했습니다. }
 
   schemas:
+    Health:
+      type: object
+      required: [status, checks]
+      properties:
+        status: { type: string, enum: [ok, error] }
+        checks:
+          type: object
+          required: [database]
+          properties:
+            database:
+              type: object
+              required: [status, latencyMs]
+              properties:
+                status: { type: string, enum: [ok, error] }
+                latencyMs:
+                  type: number
+                  nullable: true
+                  description: API 서버와 데이터베이스 사이의 `SELECT 1` 왕복 시간(밀리초). 커넥션을 얻는 시간은 뺀다. 실패하면 `null`이다.
+
     # 공통 값
     Id:
       type: integer
@@ -1069,7 +1118,7 @@ components:
     Date:
       type: string
       format: date
-      description: 한국 시간의 날짜 `YYYY-MM-DD`. 실제로 있는 날짜여야 한다.
+      description: 한국 시간의 날짜 `YYYY-MM-DD`. 실제로 있는 날짜여야 하고 범위는 0001-01-01~9999-12-31이다.
       example: '2026-12-16'
     NullableTime:
       type: string
