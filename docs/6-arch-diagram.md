@@ -1,13 +1,20 @@
 # MCalendar 기술 아키텍처 다이어그램
 
-**현재 버전:** 0.3 (2026-12-16)
+**현재 버전:** 0.10 (2026-12-17)
 
-**기준 문서:** 도메인 정의서 v1.3 (`1-domain-definition.md`), PRD v0.7 (`2-prd.md`), 사용자 시나리오 v0.5 (`3-user-scenario.md`), 와이어프레임 v0.6 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.4 (`5-project-principle.md`)
+**기준 문서:** 도메인 정의서 v1.4 (`1-domain-definition.md`), PRD v0.8 (`2-prd.md`), 사용자 시나리오 v0.6 (`3-user-scenario.md`), 와이어프레임 v0.8 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.11 (`5-project-principle.md`)
 
 **변경 이력**
 
 | 버전 | 날짜 | 변경 내용 |
 |---|---|---|
+| 0.10 | 2026-12-17 | FE-02~12 구현 결과 반영: `LoadError`, `labels`(3장), 다른 사용자로 재발급된 경우(4.2), 기준 문서 버전 갱신 |
+| 0.9 | 2026-12-17 | FE-01 구현 결과 반영: 화면의 개발용 로그 `lib/log.js`(3장), 재발급의 5xx와 재발급 중 세션이 바뀐 경우(4.2), 기준 문서 버전 갱신 |
+| 0.8 | 2026-12-17 | 개발 모드의 Swagger UI 파일 `docs-routes.js` 설명 추가(2장), 기준 문서 버전 갱신 |
+| 0.7 | 2026-12-17 | 백엔드 구현 결과 반영: 로그인할 때 만료된 토큰 정리(4.1), 목록의 같은 시작일시 정렬(4.4), 수정의 처리 순서와 삭제, 완료 해제의 잠금(4.5). 기준 문서 버전 갱신 |
+| 0.6 | 2026-12-17 | 상태 확인 파일 `health-routes.js`, `health-service.js` 추가(2장), 기준 문서 버전 갱신 |
+| 0.5 | 2026-12-17 | 업무 로그 파일 `log.js` 추가(2장), 기준 문서 버전 갱신 |
+| 0.4 | 2026-12-16 | 요청 로그 파일 `request-log.js` 추가(2장) |
 | 0.3 | 2026-12-16 | API 명세 연결, 기준 문서 버전 갱신. 다이어그램은 바뀌지 않음 |
 | 0.2 | 2026-12-16 | 원칙 v0.3 반영: `check-origin.js`(2장, 4.1), 카테고리 소유자 확인(2장, 4.3, 4.5), 승인과 거절이 겹치는 경우(4.3), 초기화 확인 창의 변경 항목(4.5) |
 | 0.1 | 2026-12-16 | 초안 작성 |
@@ -41,14 +48,16 @@ flowchart LR
 ```mermaid
 flowchart LR
     A["server.js, app.js<br/>조립"]
-    M["middleware<br/>require-login.js<br/>check-origin.js<br/>error-handler.js"]
+    M["middleware<br/>request-log.js<br/>require-login.js<br/>check-origin.js<br/>error-handler.js"]
     subgraph R["routes"]
         R1["auth-routes.js"] & R2["category-routes.js"]
         R3["schedule-routes.js"] & R4["share-routes.js"]
+        R5["health-routes.js"]
     end
     subgraph S["services"]
         S1["auth-service.js"] & S2["category-service.js"] & S4["share-service.js"]
         S3["schedule-service.js"] & S5["schedule-query-service.js"]
+        S6["health-service.js"]
     end
     D["domain<br/>(순수 함수)<br/>validation.js<br/>schedule-change.js<br/>occurrence.js<br/>local-time.js"]
     DBJS["db.js<br/>커넥션 풀, withTransaction"]
@@ -58,13 +67,16 @@ flowchart LR
     R2 --> S2
     R3 --> S3 & S5
     R4 --> S4
+    R5 --> S6
     S3 & S4 -->|"카테고리 소유자 확인"| S2
     S --> D & DBJS
 ```
 
-- 서비스별로 쓰는 도메인 파일은 원칙 6.1의 FR 표에 있다. `errors.js`, `config.js`와 같은 폴더 안의 import는 그리지 않았다. 예외로 `assertOwnedCategories` 호출은 권한 확인이라 표시했다(원칙 2.4).
+- 서비스별로 쓰는 도메인 파일은 원칙 6.1의 FR 표에 있다. `errors.js`, `config.js`, `log.js`와 같은 폴더 안의 import는 그리지 않았다. 예외로 `assertOwnedCategories` 호출은 권한 확인이라 표시했다(원칙 2.4).
 - SQL은 `services`에 직접 쓰고 리포지토리 레이어는 두지 않는다. DB 접근은 `pg`로 한다. (가정 S-03)
 - `require-login.js`는 가입, 로그인, 재발급, 로그아웃을 뺀 모든 API 앞에 한 번만 걸고, CORS 처리는 그보다 앞에 둔다(원칙 5.9). `check-origin.js`는 재발급과 로그아웃 앞에만 건다(원칙 5.8).
+- `health-routes.js`는 `/api` 밖의 `/health`로, 로그인 없이 데이터베이스의 상태와 지연시간을 돌려준다(NFR-08, 원칙 3.5).
+- `docs-routes.js`는 개발 모드에서만 `/docs`에 Swagger UI를 연다(원칙 5.9). 업무 모듈이 아니므로 그림에는 넣지 않는다.
 - 에러를 응답으로 바꾸는 곳은 `error-handler.js`뿐이다(원칙 3.5). 아래 시퀀스에서는 이 과정을 생략했다.
 
 ## 3. 프론트엔드 구성
@@ -74,17 +86,18 @@ flowchart TD
     APP["App.jsx<br/>주소 연결, 공통 데이터, 필터 상태, refreshKey"]
     PAGES["pages<br/>AuthPage, CalendarPage<br/>SchedulesPage, SharesPage"]
     DIALOGS["dialogs<br/>ScheduleFormDialog, ScheduleDetailDialog<br/>CategoryDialog, ShareRequestDialog<br/>ReceivedRequestDialog, ConfirmDialog"]
-    COMP["components<br/>TopBar, Dialog, FilterPanel<br/>MonthView, TimeGridView, ScheduleChip"]
-    LIB["lib<br/>date, calendar-layout<br/>use-media-query, use-query"]
+    COMP["components<br/>TopBar, Dialog, FilterPanel, LoadError<br/>MonthView, TimeGridView, ScheduleChip"]
+    LIB["lib<br/>date, calendar-layout, labels, log<br/>use-media-query, use-query"]
     APIJS["api.js<br/>모든 API 호출, 액세스 토큰 보관과 재발급"]
     APP --> PAGES & DIALOGS & COMP & APIJS
     PAGES --> DIALOGS & COMP & LIB & APIJS
     DIALOGS --> COMP & APIJS
     COMP --> LIB
+    APIJS --> LIB
     APIJS -->|"HTTP JSON"| SERVER["API 서버"]
 ```
 
-- 시작점인 `main.jsx`와 `App.jsx`, `dialogs`에서 `lib`로 가는 화살표는 그림을 줄이려고 뺐다. 도구와 상태 관리 방식은 아직 가정이다. (가정 S-02, S-08)
+- 시작점인 `main.jsx`와 `App.jsx`, `dialogs`에서 `lib`로 가는 화살표는 그림을 줄이려고 뺐다. 도구와 상태 관리 방식은 기본안대로 구현했다. (가정 S-02, S-08)
 - 회차, 진행 상태, 권한, 초기화 여부를 계산하는 파일은 없다. 화면은 서버의 응답을 그대로 쓴다(원칙 1.1).
 - 저장이 끝나면 `App.jsx`의 `refreshKey`를 올려 공통 데이터와 현재 페이지를 다시 조회한다(원칙 3.6, W-11).
 
@@ -110,7 +123,7 @@ sequenceDiagram
         W->>A: WF-01에서 로그인 요청 (이메일, 비밀번호)
         A->>D: 이메일로 사용자 조회
         alt scrypt 해시가 일치
-            A->>D: 리프레시 토큰의 해시, 사용자, 만료 시각 저장
+            A->>D: 그 사용자의 만료된 토큰 삭제,<br/>새 리프레시 토큰의 해시, 사용자, 만료 시각 저장
             A-->>W: 액세스 토큰 (본문), 리프레시 토큰 (HttpOnly 쿠키)
         else 이메일이나 비밀번호가 틀림
             A-->>W: 401 (원인을 구분하지 않는 같은 응답)
@@ -144,13 +157,15 @@ sequenceDiagram
         C-->>P: 결과
     else 재발급이 401
         C-->>P: 로그인 상태를 비우고 WF-01을 연다
-    else 네트워크 오류
+    else 네트워크 오류나 5xx
         C-->>P: 로그인 상태를 유지하고 [다시 시도]를 보인다
     end
 ```
 
 - 관련: FR-02 | 원칙 5.6, 6.2
 - 로그인, 가입, 재발급이 받은 401에는 재발급을 시도하지 않는다.
+- 재발급은 성공했지만 다른 사용자의 토큰이면(다른 탭에서 사용자가 바뀐 경우) 재발급이 401인 경우와 같이 처리한다.
+- 재발급을 기다리는 동안 로그인이나 로그아웃으로 세션이 바뀌면 원래 요청을 다시 보내지 않고 401로 끝낸다.
 - 만료된 토큰은 `require-login.js`가 서명과 만료 시각만으로 거부하므로 처음 두 요청은 DB에 닿지 않는다. 재발급의 DB 조회는 4.1과 같다.
 
 ### 4.3 공유 요청과 승인
@@ -209,7 +224,7 @@ sequenceDiagram
     alt 목록
         Q->>O: 일정마다 대표 회차와 상태 계산
         O-->>Q: 일정당 회차 한 개 (기간과 겹치지 않으면 없음)
-        Note over Q: 상태 필터 적용, 대표 회차의 시작일시로 정렬
+        Note over Q: 상태 필터 적용, 대표 회차의 시작일시로 정렬<br/>(같으면 id 순, 내림차순은 전체를 뒤집음)
     else 캘린더
         Q->>O: 요청한 기간과 겹치는 회차와 상태 계산
         O-->>Q: 일정마다 회차 0개 이상
@@ -233,10 +248,12 @@ sequenceDiagram
     participant D as PostgreSQL
     W->>S: 일정 이동 요청 또는 일정 수정 요청
     S->>D: withTransaction 시작, 일정 잠금과 소유자 확인 (findOwnedSchedule)
+    S->>C: 입력 검증과 변경 결과 계산
+    C-->>S: 새 일정 값 (잘못된 입력이면 롤백하고 400)
     S->>D: 카테고리를 바꾸면 새 카테고리의 소유자 확인 (assertOwnedCategories)
     S->>D: 완료 기록 조회
-    S->>C: 변경 결과 계산과 검증, 초기화 판정
-    C-->>S: 새 일정 값, 초기화 필요 여부
+    S->>C: 초기화 판정
+    C-->>S: 초기화 필요 여부, 지울 완료 기록
     alt 초기화가 필요 없거나 resetCompletions: true가 있음
         S->>D: 일정 변경, 지울 완료 기록 삭제, 커밋
         S-->>W: 저장됨
@@ -258,4 +275,4 @@ sequenceDiagram
 - 반복 종료일을 앞당겨 사라진 회차의 기록은 확인 없이 삭제한다(BR-21).
 - 첫 요청은 아무것도 바꾸지 않았으므로, 다시 보낸 요청은 그 시점의 일정과 완료 기록으로 새로 판정한다.
 - 일정이나 새 카테고리의 소유자가 아니면 롤백하고 404이다. 일정을 등록할 때도 카테고리의 소유자를 같은 함수로 확인한다. (가정 S-06) 드래그 저장이 그 밖의 이유로 실패해도 원래 위치로 돌리고 실패를 알린다(FR-17).
-- 완료 표시도 같은 일정을 잠그므로 초기화 도중에 완료 기록이 추가되지 않는다.
+- 완료 표시와 해제, 일정 삭제도 같은 일정을 잠그므로 초기화 도중에 완료 기록이 추가되지 않는다.

@@ -1,13 +1,17 @@
 # MCalendar ERD
 
-**현재 버전:** 0.4 (2026-12-16)
+**현재 버전:** 0.8 (2026-12-17)
 
-**기준 문서:** 도메인 정의서 v1.4 (`1-domain-definition.md`), PRD v0.7 (`2-prd.md`), 와이어프레임 v0.6 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.4 (`5-project-principle.md`), 기술 아키텍처 다이어그램 v0.3 (`6-arch-diagram.md`)
+**기준 문서:** 도메인 정의서 v1.4 (`1-domain-definition.md`), PRD v0.8 (`2-prd.md`), 와이어프레임 v0.8 (`4-wireframes.md`), 프로젝트 구조 설계 원칙 v0.11 (`5-project-principle.md`), 기술 아키텍처 다이어그램 v0.10 (`6-arch-diagram.md`)
 
 **변경 이력**
 
 | 버전 | 날짜 | 변경 내용 |
 |---|---|---|
+| 0.8 | 2026-12-17 | 기준 문서 버전 갱신 |
+| 0.7 | 2026-12-17 | 기준 문서 버전 갱신. 테이블과 제약은 바뀌지 않음 |
+| 0.6 | 2026-12-17 | 기준 문서 버전 갱신 |
+| 0.5 | 2026-12-17 | 백엔드 구현 결과 반영: 고유 제약별 위반 시 응답(3.1), 만료된 토큰의 삭제와 인덱스(5장, E-08). 테이블과 제약은 바뀌지 않음. 기준 문서 버전 갱신 |
 | 0.4 | 2026-12-16 | `users.email`의 CHECK에 길이 조건 추가(A-20), DDL 파일을 `backend/db/001_init.sql`로 이동 |
 | 0.3 | 2026-12-16 | `users.email`의 CHECK에 형식 조건 추가(A-20), 기준 문서 버전 갱신 |
 | 0.2 | 2026-12-16 | 원칙 v0.3에 맞춰 4장의 확인하는 곳을 구체화. 테이블과 제약은 바뀌지 않음. DDL 파일(`7-schema.sql`) 연결 |
@@ -103,16 +107,16 @@ erDiagram
 
 ## 3. DB가 막는 규칙
 
-### 3.1 고유 제약 (위반하면 409, 원칙 2.5)
+### 3.1 고유 제약
 
-| 테이블 | 제약 | 근거 |
-|---|---|---|
-| `users` | `UNIQUE (email)` | A-01, A-20 |
-| `categories` | `UNIQUE (owner_id, name)` | BR-03 |
-| `categories` | 부분 UNIQUE 인덱스 `(owner_id) WHERE is_default` | BR-02 |
-| `completions` | `PRIMARY KEY (schedule_id, occurrence_no)` (가정 E-04) | BR-21, 원칙 2.5 |
-| `share_requests` | 부분 UNIQUE 인덱스 `(requester_id, owner_id) WHERE status = 'pending'` | BR-12 |
-| `shares` | `UNIQUE (share_request_id, category_id)` (가정 E-03) | 도메인 정의서 4.2 |
+| 테이블 | 제약 | 근거 | 위반할 때의 응답 (원칙 2.5) |
+|---|---|---|---|
+| `users` | `UNIQUE (email)` | A-01, A-20 | 409 `EMAIL_ALREADY_REGISTERED` |
+| `categories` | `UNIQUE (owner_id, name)` | BR-03 | 409 `CATEGORY_NAME_DUPLICATED` |
+| `categories` | 부분 UNIQUE 인덱스 `(owner_id) WHERE is_default` | BR-02 | 500. 가입할 때만 만들므로 요청으로는 생기지 않는다 |
+| `completions` | `PRIMARY KEY (schedule_id, occurrence_no)` (가정 E-04) | BR-21, 원칙 2.5 | 없음. 이미 완료한 회차는 `ON CONFLICT DO NOTHING`으로 넘긴다 |
+| `share_requests` | 부분 UNIQUE 인덱스 `(requester_id, owner_id) WHERE status = 'pending'` | BR-12 | 409 `SHARE_REQUEST_ALREADY_PENDING` |
+| `shares` | `UNIQUE (share_request_id, category_id)` (가정 E-03) | 도메인 정의서 4.2 | 500. 중복된 카테고리 ID는 `validation.js`가 먼저 400으로 거부한다 |
 
 ### 3.2 CHECK
 
@@ -183,7 +187,7 @@ PK와 3.1의 고유 제약이 만드는 인덱스 외에 아래 세 개만 추�
 | `share_requests (owner_id)` | 받은 요청, 대기 요청 수(W-01), 내가 공유 중인 현황과 상대 이름 (WF-05, D-06) |
 
 - 나머지 조회는 이미 있는 인덱스로 충분하다: 로그인과 공유 상대 찾기는 `users (email)`, 내 카테고리는 `categories (owner_id, name)`, '기본' 찾기는 `(owner_id) WHERE is_default`, 완료 기록은 `completions`의 PK, 요청에 딸린 공유는 `shares (share_request_id, category_id)`, 재발급과 로그아웃은 `refresh_tokens`의 PK이다. (가정 E-08)
-- `shares (category_id)`와 `refresh_tokens (user_id)`에는 두지 않는다. 공유는 항상 요청자나 소유자의 요청에서 찾아가고, 토큰은 해시로만 찾는다.
+- `shares (category_id)`와 `refresh_tokens (user_id)`에는 두지 않는다. 공유는 항상 요청자나 소유자의 요청에서 찾아가고, 토큰은 재발급과 로그아웃에서 해시로 찾는다. 로그인할 때 그 사용자의 만료된 토큰을 지우는 SQL(`8-plan.md` T-03)만 `user_id`로 찾으며 테이블 전체를 읽는다. 토큰이 많아져 로그인이 느려지면 이 인덱스를 추가한다.
 - 일정의 날짜에도 두지 않는다. 기간은 회차를 계산한 뒤에 거른다(아키텍처 4.4).
 
 ## 6. 가정
@@ -199,4 +203,4 @@ PK와 3.1의 고유 제약이 만드는 인덱스 외에 아래 세 개만 추�
 | E-05 | CHECK의 범위 | 한 행만 보고 판정할 수 있는 규칙은 CHECK로도 막는다. CHECK 위반은 서버 검증이 빠진 버그이므로 500이다 | 원칙 2.5는 고유 제약만 정했다. 잘못된 일정이 저장되면 회차 계산 전체가 틀린다 |
 | E-06 | 완료 기록 외의 삭제 동작 | `NO ACTION` | 삭제 기능이 없으므로 실수로 지우는 것을 막는다 |
 | E-07 | 요청의 최신 순 | `id` 내림차순 | 요청에 날짜 속성이 없고(W-09), `id`는 만든 순서대로 커진다 |
-| E-08 | `refresh_tokens`의 키와 타입 | `token_hash bytea`를 PK로 두고 `id`는 두지 않는다 | 원칙 5.4가 해시, 사용자, 만료 시각만 저장한다고 정했고 해시로만 찾는다. `node:crypto`의 해시 결과를 변환 없이 저장한다 |
+| E-08 | `refresh_tokens`의 키와 타입 | `token_hash bytea`를 PK로 두고 `id`는 두지 않는다 | 원칙 5.4가 해시, 사용자, 만료 시각만 저장한다고 정했고 한 건은 항상 해시로 찾는다. `node:crypto`의 해시 결과를 변환 없이 저장한다 |
