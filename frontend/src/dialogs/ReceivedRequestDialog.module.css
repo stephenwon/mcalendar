@@ -1,0 +1,9 @@
+.requester { margin: 0 0 var(--space-3); overflow-wrap: anywhere; }
+.message { margin: 0 0 var(--space-3); padding: var(--space-3); background: var(--color-bg-subtle); overflow-wrap: anywhere; white-space: pre-wrap; }
+.categories { min-width: 0; margin: 0; padding: 0; border: 0; }
+.categories legend { padding: 0; font-weight: 700; }
+.option { display: flex; align-items: center; gap: var(--space-2); min-height: 28px; overflow-wrap: anywhere; }
+
+@media (max-width: 599px) {
+  .option { min-height: 44px; }
+}

@@ -1,0 +1,30 @@
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  height: var(--chip-height);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: var(--color-own);
+  color: var(--color-own-text);
+  font-size: var(--font-sm);
+  line-height: var(--chip-height);
+  text-align: left;
+  cursor: pointer;
+}
+.shared { background: var(--color-shared); color: var(--color-shared-text); }
+.initial { flex: none; font-weight: 700; }
+.title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.repeat { flex: none; width: 12px; height: 12px; }
+/* 좁으면 제목보다 시간을 먼저 줄인다. 시간은 격자의 위치로도 알 수 있다 */
+.time { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip:hover .title { text-decoration: underline; }
+.dragging { opacity: 0.5; }
+
+/* 월뷰와 주뷰의 휴대전화: 제목은 첫 글자만. 한 글자마다 줄을 바꾸고 첫 줄만 보인다 */
+@media (max-width: 599px) {
+  .compact { justify-content: center; gap: 1px; height: 18px; padding: 0; font-size: var(--font-xs); line-height: 18px; }
+  .compact .title { width: 1em; height: 18px; white-space: normal; word-break: break-all; }
+  .compact .repeat { width: 9px; height: 9px; }
+}

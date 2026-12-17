@@ -1,0 +1,22 @@
+.page { max-width: 960px; margin: 0 auto; padding: var(--space-4); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.head h1 { margin: 0; font-size: var(--font-lg); }
+.section { margin-top: var(--space-4); }
+.section h2 { margin: 0 0 var(--space-2); padding: var(--space-2); background: var(--color-bg-subtle); color: var(--color-text-sub); font-size: var(--font-sm); font-weight: 400; }
+.list { margin: 0; padding: 0; list-style: none; }
+.empty { margin: 0; padding: var(--space-2); color: var(--color-text-sub); }
+.row, .shareRow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 4em auto; align-items: center; gap: var(--space-2) var(--space-3); min-height: 40px; padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--color-line-soft); }
+.shareRow { grid-template-columns: minmax(0, 1fr) 5em auto; }
+.row:hover, .shareRow:hover { background: var(--color-bg-hover); }
+.person { font-weight: 700; overflow-wrap: anywhere; }
+.message { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ended { color: var(--color-text-sub); }
+
+@media (max-width: 599px) {
+  .page { padding: var(--space-3); }
+  .row, .shareRow { padding: var(--space-3) var(--space-2); }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .message { grid-column: 1; grid-row: 2; }
+  .row .status { grid-column: 2; grid-row: 1; }
+  .row > button { grid-column: 2; grid-row: 2; }
+}

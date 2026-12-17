@@ -1,0 +1,5 @@
+.alert { margin: 0; padding: var(--space-2) var(--space-4); }
+
+@media (max-width: 599px) {
+  .alert { padding: var(--space-2) var(--space-3); }
+}

@@ -1,0 +1,34 @@
+.page { display: flex; align-items: stretch; }
+.content { flex: 1; min-width: 0; padding: var(--space-4); }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+.nav { display: flex; flex: 1; align-items: center; gap: var(--space-2); }
+.title { margin: 0; font-size: var(--font-lg); }
+.views { margin-left: auto; }
+.content > :global(.notice) { margin-bottom: var(--space-3); }
+
+/* 안내가 격자를 밀지 않게 화면 아래 가운데에 띄운다 */
+.toast {
+  position: fixed;
+  bottom: var(--space-4);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-on-fill);
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 599px) {
+  .content { padding: var(--space-3) 0; }
+  .toolbar { padding: 0 var(--space-3); }
+  .today { order: 2; }
+  .nav { order: 1; }
+  .views { order: 3; width: 100%; margin-left: 0; }
+  .content > :global(.notice) { margin: 0 var(--space-3) var(--space-3); }
+}

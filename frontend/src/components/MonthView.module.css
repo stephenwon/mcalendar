@@ -1,0 +1,63 @@
+.weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--color-line); }
+.weekday { padding: var(--space-1) var(--space-2); background: var(--color-bg-subtle); font-size: var(--font-sm); }
+/* 행 높이가 모두 같아야 드래그의 칸 계산이 맞다 */
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 1fr; user-select: none; }
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 112px;
+  padding-bottom: var(--space-1);
+  border-right: 1px solid var(--color-line-soft);
+  border-bottom: 1px solid var(--color-line);
+}
+.date {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--font-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+.sunday { color: var(--color-danger); }
+.outside .date { color: var(--color-text-sub); }
+.today { background: var(--color-bg-today); }
+.today .date { color: var(--color-primary-dark); font-weight: 700; }
+.selected { box-shadow: inset 0 0 0 1px var(--color-text); }
+.drop { background: var(--color-bg-hover); }
+
+/* 칩을 감싸는 칸. 여러 날 일정은 이어지는 쪽의 여백을 없앤다 */
+.slot { padding: 0 2px; }
+.continuesBefore { padding-left: 0; }
+.continuesAfter { padding-right: 0; margin-right: -1px; }
+.more { padding: 0 var(--space-1); border: 0; background: none; color: var(--color-text-sub); font-size: var(--font-sm); text-align: left; cursor: pointer; }
+
+.selectedList { display: none; }
+.selectedList h3 { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--font-md); }
+.selectedList ul { margin: 0; padding: 0; list-style: none; }
+.selectedList li { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); border-top: 1px solid var(--color-line-soft); }
+.row { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-own);
+  color: var(--color-own-text);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.markShared { background: var(--color-shared); }
+.rowTitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowTime { flex: none; color: var(--color-text-sub); font-size: var(--font-sm); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 599px) {
+  .weekday { padding: var(--space-1) 0; text-align: center; }
+  .day { min-height: 64px; }
+  .date { padding: 2px 0; text-align: center; }
+  .more { padding: 0; font-size: var(--font-xs); text-align: center; }
+  .selectedList { display: block; }
+}

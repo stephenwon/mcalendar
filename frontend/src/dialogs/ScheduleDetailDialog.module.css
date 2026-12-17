@@ -1,0 +1,6 @@
+.list { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-2); margin: 0 0 var(--space-3); }
+.list dt { color: var(--color-text-sub); }
+.list dd { margin: 0; overflow-wrap: anywhere; }
+.date { font-variant-numeric: tabular-nums; }
+.check { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-height); }
+.remove { color: var(--color-danger); }

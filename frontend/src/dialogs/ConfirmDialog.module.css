@@ -1,0 +1,2 @@
+.text { margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+.changes { margin: 0; padding-left: var(--space-4); font-variant-numeric: tabular-nums; }
