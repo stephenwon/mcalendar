@@ -1,3 +1,9 @@
+# test artifact
+test/mobile
+test/desktop
+test/e2e
+.playwright-mcp/
+
 # Logs
 logs
 *.log
