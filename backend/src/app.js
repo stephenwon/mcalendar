@@ -36,3 +36,6 @@ export function createApp({ now = currentKst } = {}) {
   app.use(errorHandler);
   return app;
 }
+
+// Vercel은 이 파일을 진입점으로 찾아 기본 내보내기를 요청 처리 함수로 쓴다. 로컬은 server.js가 listen한다
+export default createApp();
