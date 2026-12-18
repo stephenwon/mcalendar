@@ -134,7 +134,7 @@ paths:
             Set-Cookie:
               description: 리프레시 토큰. `Max-Age`는 `REFRESH_TOKEN_TTL_DAYS`를 따르고, 배포 환경에서는 `Secure`를 더한다(원칙 5.4).
               schema: { type: string }
-              example: refreshToken=<token>; Max-Age=2592000; Path=/api/auth; HttpOnly; SameSite=Strict
+              example: refreshToken=<token>; Max-Age=2592000; Path=/api/auth; HttpOnly; Secure; SameSite=None; Partitioned
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AccessTokenResponse' }
@@ -190,7 +190,7 @@ paths:
             Set-Cookie:
               description: 리프레시 토큰 쿠키를 지운다.
               schema: { type: string }
-              example: refreshToken=; Max-Age=0; Path=/api/auth; HttpOnly; SameSite=Strict
+              example: refreshToken=; Max-Age=0; Path=/api/auth; HttpOnly; Secure; SameSite=None; Partitioned
         '403': { $ref: '#/components/responses/OriginNotAllowed' }
         '500': { $ref: '#/components/responses/InternalError' }
 

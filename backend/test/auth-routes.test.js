@@ -140,7 +140,7 @@ describe('로그인', () => {
     expect({ status, body }).toEqual(invalid({ email: '이메일을 입력하세요.', password: '비밀번호를 입력하세요.' }));
   });
 
-  test('원칙 5.4 쿠키에 HttpOnly, SameSite=Strict, Path=/api/auth가 있고 production에서만 Secure가 있다', async () => {
+  test('원칙 5.4 쿠키에 HttpOnly, Path=/api/auth가 있고 개발은 SameSite=Strict, production은 SameSite=None, Secure, Partitioned이다', async () => {
     await signup();
     const { attributes } = await login();
     expect(attributes).toEqual(expect.arrayContaining(['HttpOnly', 'SameSite=Strict', 'Path=/api/auth']));
@@ -148,8 +148,9 @@ describe('로그인', () => {
 
     const production = await withConfig({ isProduction: true }, () => login());
     expect(production.attributes).toEqual(
-      expect.arrayContaining(['HttpOnly', 'SameSite=Strict', 'Path=/api/auth', 'Secure']),
+      expect.arrayContaining(['HttpOnly', 'SameSite=None', 'Path=/api/auth', 'Secure', 'Partitioned']),
     );
+    expect(production.attributes).not.toContain('SameSite=Strict');
   });
 
   test('원칙 5.1 두 토큰의 유효 기간이 설정 값을 따르고, JWT에는 ID와 시각만 있다', async () => {

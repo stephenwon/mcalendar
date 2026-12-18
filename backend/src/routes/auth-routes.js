@@ -7,13 +7,17 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // 토큰이 base64url이라 디코딩이 필요 없다
 const readRefreshToken = (req) => req.headers.cookie?.match(/(?:^|;\s*)refreshToken=([^;]*)/)?.[1];
 
+// 배포 환경은 화면과 API가 서로 다른 사이트(*.vercel.app)라 Strict면 쿠키가 전송되지 않는다.
+// None은 Secure가 필요하고, Partitioned는 서드파티 쿠키를 막는 브라우저에서도 화면 사이트 안에서만 쓰게 한다.
+// CSRF는 check-origin.js가 막는다 (원칙 5.4, 5.8)
 function setRefreshCookie(res, token, maxAge) {
   res.cookie('refreshToken', token, {
     httpOnly: true,
-    sameSite: 'strict',
     path: '/api/auth',
-    secure: config.isProduction,
     maxAge,
+    ...(config.isProduction
+      ? { sameSite: 'none', secure: true, partitioned: true }
+      : { sameSite: 'strict', secure: false }),
   });
 }
 

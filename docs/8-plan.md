@@ -305,7 +305,7 @@ API의 상세는 `backend/swagger.yaml`을 따른다(T-01). 모든 요청과 응
 - [x] 만료되거나 변조된 액세스 토큰, 서명 알고리즘을 바꾼 토큰이 401이다 (원칙 5.5)
 - [x] 로그아웃한 리프레시 토큰으로 재발급하면 401이다 (FR-02)
 - [x] 다른 `Origin`의 재발급과 로그아웃은 403이고 토큰이 남아 있으며, `Origin`이 없으면 처리된다 (원칙 5.8)
-- [x] 쿠키에 `HttpOnly`, `SameSite=Strict`, `Path=/api/auth`가 있고 `production`에서는 `Secure`가 있다 (원칙 5.4)
+- [x] 쿠키에 `HttpOnly`, `Path=/api/auth`가 있고 개발은 `SameSite=Strict`, `production`은 `SameSite=None`, `Secure`, `Partitioned`이다 (원칙 5.4)
 - [x] 두 토큰의 유효 기간이 환경 변수의 값을 따른다 (원칙 5.1)
 - [x] DB와 로그, 응답에 비밀번호와 리프레시 토큰의 원문이 없다. 로그인 응답의 쿠키만 예외이다 (NFR-01)
 - [x] 공통 완료 조건
